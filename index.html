@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">✅ TaskFlow</div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-filter="all">
+        <span>📋</span> All Tasks <span class="nav-badge" id="badgeAll">0</span>
+      </button>
+      <button class="nav-item" data-filter="active">
+        <span>🔵</span> Active <span class="nav-badge" id="badgeActive">0</span>
+      </button>
+      <button class="nav-item" data-filter="completed">
+        <span>✅</span> Completed <span class="nav-badge" id="badgeCompleted">0</span>
+      </button>
+      <button class="nav-item" data-filter="high">
+        <span>🔴</span> High Priority <span class="nav-badge" id="badgeHigh">0</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-stats">
+      <h4>Progress</h4>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <p class="progress-label" id="progressLabel">0 of 0 done</p>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div>
+        <h1 class="header-title" id="headerTitle">All Tasks</h1>
+        <p class="header-sub" id="headerSub">Manage and track everything you need to do</p>
+      </div>
+      <div class="header-actions">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search tasks…" />
+        <button class="btn-primary" id="openModalBtn">+ New Task</button>
+      </div>
+    </header>
+
+    <!-- SORT BAR -->
+    <div class="sort-bar">
+      <select class="sort-select" id="sortSelect">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="priority">Priority</option>
+        <option value="dueDate">Due Date</option>
+        <option value="az">Name A–Z</option>
+      </select>
+      <button class="btn-clear" id="clearCompleted">🗑 Clear Completed</button>
+    </div>
+
+    <!-- TASK LIST -->
+    <div class="task-list" id="taskList"></div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <div class="empty-icon">🗒️</div>
+      <h3>No tasks here</h3>
+      <p>Click <strong>+ New Task</strong> to get started.</p>
+    </div>
+
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">New Task</h2>
+        <button class="modal-close" id="closeModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Task Title <span class="req">*</span></label>
+          <input type="text" id="taskTitle" placeholder="What needs to be done?" maxlength="80" />
+          <span class="char-count" id="charCount">0/80</span>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="taskDesc" placeholder="Add more details… (optional)" rows="3" maxlength="300"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Priority</label>
+            <select id="taskPriority">
+              <option value="low">🟢 Low</option>
+              <option value="medium" selected>🟡 Medium</option>
+              <option value="high">🔴 High</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="taskCategory">
+              <option value="personal">Personal</option>
+              <option value="work">Work</option>
+              <option value="study">Study</option>
+              <option value="health">Health</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Due Date</label>
+          <input type="date" id="taskDue" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="cancelBtn">Cancel</button>
+        <button class="btn-primary" id="saveBtn">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
